@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klenvador - Trang Sức Cao Cấp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            scroll-behavior: smooth;
+        }
+        
+        .hover-zoom {
+            transition: transform 0.5s ease;
+        }
+        
+        .hover-zoom:hover {
+            transform: scale(1.05);
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .slide {
+            display: none;
+            animation: slideIn 0.8s ease-in-out;
+        }
+        
+        .slide.active {
+            display: block;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        .gradient-overlay {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.6));
+        }
+        
+        .shine {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .shine::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+        
+        .shine:hover::before {
+            transform: translateX(100%);
+        }
+    </style>
+</head>
+<body class="bg-white text-black">
+    <!-- Header -->
+    <header class="fixed w-full top-0 z-50 bg-black bg-opacity-95 shadow-lg">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-3xl font-bold text-white tracking-wider">KLENVADOR</div>
+                <ul class="hidden md:flex space-x-8 text-white">
+                    <li><a href="#home" class="hover:text-gray-300 transition">Trang Chủ</a></li>
+                    <li><a href="vinh-danh.html" class="hover:text-gray-300 transition">Vinh Danh</a></li>
+                    <li><a href="#ambassador" class="hover:text-gray-300 transition">Đại Sứ</a></li>
+                    <li><a href="#products" class="hover:text-gray-300 transition">Sản Phẩm</a></li>
+                    <li><a href="#gallery" class="hover:text-gray-300 transition">Bộ Sưu Tập</a></li>
+                    <li><a href="#contact" class="hover:text-gray-300 transition">Liên Hệ</a></li>
+                </ul>
+                <button id="menu-btn" class="md:hidden text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+            <div id="mobile-menu" class="hidden md:hidden mt-4">
+                <ul class="flex flex-col space-y-4 text-white">
+                    <li><a href="#home" class="hover:text-gray-300">Trang Chủ</a></li>
+                    <li><a href="#brand" class="hover:text-gray-300">Thương Hiệu</a></li>
+                    <li><a href="#ambassador" class="hover:text-gray-300">Đại Sứ</a></li>
+                    <li><a href="#products" class="hover:text-gray-300">Sản Phẩm</a></li>
+                    <li><a href="#gallery" class="hover:text-gray-300">Bộ Sưu Tập</a></li>
+                    <li><a href="#contact" class="hover:text-gray-300">Liên Hệ</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Slideshow -->
+    <section id="home" class="relative h-screen mt-16">
+        <div class="slideshow relative h-full">
+            <div class="slide active relative h-full">
+                <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=1920" alt="Jewelry 1" class="w-full h-full object-cover">
+                <div class="absolute inset-0 gradient-overlay flex items-center justify-center">
+                    <div class="text-center text-white fade-in">
+                        <h1 class="text-5xl md:text-7xl font-bold mb-4">KLENVADOR</h1>
+                        <p class="text-xl md:text-2xl mb-8">Vẻ Đẹp Vượt Thời Gian</p>
+                        <button class="bg-red-600 hover:bg-red-700 text-white px-8 py-3 text-lg transition shine">
+                            GIẢM GIÁ 30%
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="slide relative h-full">
+                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=1920" alt="Jewelry 2" class="w-full h-full object-cover">
+                <div class="absolute inset-0 gradient-overlay flex items-center justify-center">
+                    <div class="text-center text-white">
+                        <h1 class="text-5xl md:text-7xl font-bold mb-4">BỘ SƯU TẬP MỚI</h1>
+                        <p class="text-xl md:text-2xl mb-8">Sang Trọng & Quý Phái</p>
+                        <button class="bg-red-600 hover:bg-red-700 text-white px-8 py-3 text-lg transition shine">
+                            KHÁM PHÁ NGAY
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="slide relative h-full">
+                <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=1920" alt="Jewelry 3" class="w-full h-full object-cover">
+                <div class="absolute inset-0 gradient-overlay flex items-center justify-center">
+                    <div class="text-center text-white">
+                        <h1 class="text-5xl md:text-7xl font-bold mb-4">TRANG SỨC CAO CẤP</h1>
+                        <p class="text-xl md:text-2xl mb-8">Tôn Vinh Vẻ Đẹp Của Bạn</p>
+                        <button class="bg-red-600 hover:bg-red-700 text-white px-8 py-3 text-lg transition shine">
+                            MUA NGAY
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-3">
+            <button class="slide-dot w-3 h-3 rounded-full bg-white opacity-50" onclick="currentSlide(0)"></button>
+            <button class="slide-dot w-3 h-3 rounded-full bg-white opacity-50" onclick="currentSlide(1)"></button>
+            <button class="slide-dot w-3 h-3 rounded-full bg-white opacity-50" onclick="currentSlide(2)"></button>
+        </div>
+    </section>
+
+    <!-- Brand Section -->
+    <section id="brand" class="py-20 bg-black text-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-12">VỀ THƯƠNG HIỆU</h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=800" alt="Brand" class="w-full rounded-lg shadow-2xl hover-zoom">
+                </div>
+                <div>
+                    <h3 class="text-3xl font-bold mb-6">KLENVADOR</h3>
+                    <p class="text-lg mb-4 leading-relaxed">
+                        Được thành lập với tầm nhìn tạo ra những tác phẩm trang sức tinh xảo nhất, Klenvador đã trở thành biểu tượng của sự sang trọng và đẳng cấp.
+                    </p>
+                    <p class="text-lg mb-4 leading-relaxed">
+                        Mỗi sản phẩm của chúng tôi đều được chế tác tỉ mỉ bởi những nghệ nhân tài hoa, sử dụng kim cương và đá quý cao cấp nhất.
+                    </p>
+                    <p class="text-lg leading-relaxed">
+                        Klenvador không chỉ là trang sức, mà là di sản được truyền qua các thế hệ.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ambassador Section -->
+    <section id="ambassador" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-12">ĐẠI SỨ THƯƠNG HIỆU</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center hover-zoom">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400" alt="Ambassador 1" class="w-48 h-48 rounded-full mx-auto mb-4 object-cover shadow-lg">
+                    <h3 class="text-2xl font-bold mb-2">Linh Nguyễn</h3>
+                    <p class="text-gray-600">Hoa Hậu Hoàn Vũ</p>
+                </div>
+                <div class="text-center hover-zoom">
+                    <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=400" alt="Ambassador 2" class="w-48 h-48 rounded-full mx-auto mb-4 object-cover shadow-lg">
+                    <h3 class="text-2xl font-bold mb-2">Minh Trần</h3>
+                    <p class="text-gray-600">Diễn Viên Nổi Tiếng</p>
+                </div>
+                <div class="text-center hover-zoom">
+                    <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=400" alt="Ambassador 3" class="w-48 h-48 rounded-full mx-auto mb-4 object-cover shadow-lg">
+                    <h3 class="text-2xl font-bold mb-2">Hương Lê</h3>
+                    <p class="text-gray-600">Người Mẫu Quốc Tế</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-12">SẢN PHẨM NỔI BẬT</h2>
+            <div id="products-grid" class="grid md:grid-cols-4 gap-8">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Gallery -->
+    <section id="gallery" class="py-20 bg-black text-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-12">BỘ SƯU TẬP ĐẶC BIỆT</h2>
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="relative overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600" alt="Collection 1" class="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <p class="text-2xl font-bold">NHẪN KIM CƯƠNG</p>
+                    </div>
+                </div>
+                <div class="relative overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600" alt="Collection 2" class="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <p class="text-2xl font-bold">DÂY CHUYỀN VÀNG</p>
+                    </div>
+                </div>
+                <div class="relative overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?w=600" alt="Collection 3" class="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <p class="text-2xl font-bold">BÔNG TAI NGỌC TRAI</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-black text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">KLENVADOR</h3>
+                    <p class="text-gray-400">Trang sức cao cấp cho những người đẳng cấp</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Liên Kết</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#brand" class="hover:text-white transition">Về Chúng Tôi</a></li>
+                        <li><a href="#products" class="hover:text-white transition">Sản Phẩm</a></li>
+                        <li><a href="#gallery" class="hover:text-white transition">Bộ Sưu Tập</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Chính Sách</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Chính Sách Bảo Hành</a></li>
+                        <li><a href="#" class="hover:text-white transition">Chính Sách Đổi Trả</a></li>
+                        <li><a href="#" class="hover:text-white transition">Bảo Mật Thông Tin</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Liên Hệ</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Email: info@klenvador.com</li>
+                        <li>Hotline: 1900-xxxx</li>
+                        <li>Địa chỉ: Hà Nội, Việt Nam</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Klenvador. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Slideshow
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.slide-dot');
+
+        function showSlides() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                dots[index].classList.remove('opacity-100');
+                dots[index].classList.add('opacity-50');
+            });
+            slideIndex++;
+            if (slideIndex > slides.length) slideIndex = 1;
+            slides[slideIndex - 1].classList.add('active');
+            dots[slideIndex - 1].classList.remove('opacity-50');
+            dots[slideIndex - 1].classList.add('opacity-100');
+            setTimeout(showSlides, 5000);
+        }
+
+        function currentSlide(n) {
+            slideIndex = n;
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                dots[index].classList.remove('opacity-100');
+                dots[index].classList.add('opacity-50');
+            });
+            slides[n].classList.add('active');
+            dots[n].classList.remove('opacity-50');
+            dots[n].classList.add('opacity-100');
+        }
+
+        showSlides();
+
+        // Fetch jewelry products from API
+        async function loadProducts() {
+            const productsGrid = document.getElementById('products-grid');
+            
+            // Sample jewelry data
+            const products = [
+                {
+                    title: 'Nhẫn Kim Cương Vàng',
+                    image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400',
+                    price: '45.000.000',
+                    discount: '30%'
+                },
+                {
+                    title: 'Dây Chuyền Ngọc Trai',
+                    image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400',
+                    price: '28.000.000',
+                    discount: '25%'
+                },
+                {
+                    title: 'Bông Tai Vàng Trắng',
+                    image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400',
+                    price: '32.000.000',
+                    discount: '20%'
+                },
+                {
+                    title: 'Vòng Tay Kim Cương',
+                    image: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400',
+                    price: '55.000.000',
+                    discount: '30%'
+                },
+                {
+                    title: 'Nhẫn Đính Đá Sapphire',
+                    image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400',
+                    price: '38.000.000',
+                    discount: '15%'
+                },
+                {
+                    title: 'Dây Chuyền Vàng 18K',
+                    image: 'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=400',
+                    price: '25.000.000',
+                    discount: '20%'
+                },
+                {
+                    title: 'Bông Tai Ngọc Lục Bảo',
+                    image: 'https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=400',
+                    price: '42.000.000',
+                    discount: '25%'
+                },
+                {
+                    title: 'Nhẫn Cưới Platinum',
+                    image: 'https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?w=400',
+                    price: '52.000.000',
+                    discount: '30%'
+                }
+            ];
+
+            products.forEach(product => {
+                const productCard = `
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden hover-zoom">
+                        <div class="relative">
+                            <img src="${product.image}" alt="${product.title}" class="w-full h-64 object-cover">
+                            <span class="absolute top-4 right-4 bg-red-600 text-white px-3 py-1 rounded-full text-sm font-bold">
+                                -${product.discount}
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">${product.title}</h3>
+                            <p class="text-2xl font-bold text-red-600 mb-4">${product.price}₫</p>
+                            <button class="w-full bg-black hover:bg-gray-800 text-white py-2 rounded transition shine">
+                                Thêm Vào Giỏ
+                            </button>
+                        </div>
+                    </div>
+                `;
+                productsGrid.innerHTML += productCard;
+            });
+        }
+
+        loadProducts();
+
+        // Scroll animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        });
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
